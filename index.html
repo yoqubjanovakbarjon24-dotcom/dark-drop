@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>TaskFlow</title>
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">T</div>
+                <h2>TaskFlow</h2>
+            </div>
+
+            <div class="workspace">
+                <p class="small-title">WORKSPACE</p>
+                <div class="workspace-box">
+                    <div class="workspace-avatar">A</div>
+                    <div>
+                        <h4>My Workspace</h4>
+                        <p>Personal project</p>
+                    </div>
+                    <span class="workspace-arrow">⌄</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="small-title">MENU</p>
+                <a href="#dashboard" class="nav-link active">
+                    <span class="nav-mark"></span>
+                    Dashboard
+                </a>
+                <a href="#board" class="nav-link">
+                    <span class="nav-mark"></span>
+                    My Projects
+                </a>
+                <a href="#board" class="nav-link">
+                    <span class="nav-mark"></span>
+                    My Tasks
+                </a>
+            </nav>
+
+            <div class="sidebar-projects">
+                <p class="small-title">PROJECTS</p>
+                <div class="project-item">
+                    <span class="project-dot purple"></span>
+                    Website Design
+                </div>
+                <div class="project-item">
+                    <span class="project-dot blue"></span>
+                    Mobile App
+                </div>
+                <div class="project-item">
+                    <span class="project-dot orange"></span>
+                    Marketing
+                </div>
+                <div class="project-item">
+                    <span class="project-dot green"></span>
+                    Development
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <h4>AKBARJON</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong>My Projects</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search tasks...">
+                    </div>
+                    <button class="top-button" id="saveButton">Save Board</button>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">PROJECT MANAGEMENT</p>
+                    <h1>My Project Board</h1>
+                    <p class="welcome-description">
+                        Organize your work, manage tasks and track your progress.
+                    </p>
+                </div>
+                <button class="primary-button" id="addTaskButton">
+                    + Add New Task
+                </button>
+            </section>
+
+            <section class="statistics">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Total Tasks</p>
+                        <span class="stat-label purple-label">All</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p class="stat-description">All tasks in your board</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Completed</p>
+                        <span class="stat-label green-label">Done</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p class="stat-description">Successfully finished tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>In Progress</p>
+                        <span class="stat-label blue-label">Active</span>
+                    </div>
+                    <h2 id="progressTasks">0</h2>
+                    <p class="stat-description">Tasks currently in progress</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Pending</p>
+                        <span class="stat-label orange-label">Waiting</span>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p class="stat-description">Tasks waiting to be started</p>
+                </div>
+            </section>
+
+            <section class="board-section" id="board">
+                <div class="board-heading">
+                    <div>
+                        <h2>Project Board</h2>
+                        <p>Manage your tasks with drag and drop.</p>
+                    </div>
+                    <button class="secondary-button" id="addColumnButton">
+                        + Add Column
+                    </button>
+                </div>
+
+                <div class="board" id="boardContainer">
+
+                    <div class="board-column" data-column="todo">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-indicator todo-indicator"></span>
+                                <h3>To Do</h3>
+                                <span class="task-count">3</span>
+                            </div>
+                            <button class="column-menu" title="Add task">+</button>
+                        </div>
+                        <div class="task-list" data-status="todo">
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category design">Design</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Website Homepage Design</h4>
+                                <p>Create a modern and clean homepage for the website.</p>
+                                <div class="task-image">
+                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="Website design">
+                                </div>
+                                <div class="task-card-footer">
+                                    <span>Dec 20, 2026</span>
+                                    <span class="priority high">High</span>
+                                </div>
+                            </article>
+
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category research">Research</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Research Competitors</h4>
+                                <p>Analyze competitors and collect useful information.</p>
+                                <div class="task-card-footer">
+                                    <span>Dec 22, 2026</span>
+                                    <span class="priority medium">Medium</span>
+                                </div>
+                            </article>
+
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category planning">Planning</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Create Project Plan</h4>
+                                <p>Prepare the main project roadmap and deadlines.</p>
+                                <div class="task-card-footer">
+                                    <span>Dec 25, 2026</span>
+                                    <span class="priority low">Low</span>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="add-task-column">+ Add a task</button>
+                    </div>
+
+                    <div class="board-column" data-column="progress">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-indicator progress-indicator"></span>
+                                <h3>In Progress</h3>
+                                <span class="task-count">2</span>
+                            </div>
+                            <button class="column-menu" title="Add task">+</button>
+                        </div>
+                        <div class="task-list" data-status="progress">
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category development">Development</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Build Website Structure</h4>
+                                <p>Develop the main HTML and CSS structure.</p>
+                                <div class="task-image">
+                                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" alt="Programming workspace">
+                                </div>
+                                <div class="task-card-footer">
+                                    <span>Dec 21, 2026</span>
+                                    <span class="priority high">High</span>
+                                </div>
+                            </article>
+
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category marketing">Marketing</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Social Media Content</h4>
+                                <p>Prepare content for social media platforms.</p>
+                                <div class="task-card-footer">
+                                    <span>Dec 24, 2026</span>
+                                    <span class="priority medium">Medium</span>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="add-task-column">+ Add a task</button>
+                    </div>
+
+                    <div class="board-column" data-column="done">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-indicator done-indicator"></span>
+                                <h3>Completed</h3>
+                                <span class="task-count">2</span>
+                            </div>
+                            <button class="column-menu" title="Add task">+</button>
+                        </div>
+                        <div class="task-list" data-status="done">
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category design">Design</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Logo Design</h4>
+                                <p>Create a professional logo for the project.</p>
+                                <div class="task-card-footer">
+                                    <span>Dec 15, 2026</span>
+                                    <span class="priority high">High</span>
+                                </div>
+                            </article>
+
+                            <article class="task-card" draggable="true">
+                                <div class="task-card-top">
+                                    <span class="task-category research">Research</span>
+                                    <button class="card-menu">•••</button>
+                                </div>
+                                <h4>Project Research</h4>
+                                <p>Complete the initial project research.</p>
+                                <div class="task-card-footer">
+                                    <span>Dec 14, 2026</span>
+                                    <span class="priority low">Low</span>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="add-task-column">+ Add a task</button>
+                    </div>
+
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 TaskFlow. All rights reserved.</p>
+                <p>Manage your work. Achieve your goals.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <p class="welcome-label">TASK MANAGEMENT</p>
+                    <h2 id="modalTitle">Create New Task</h2>
+                </div>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+
+            <form id="taskForm">
+                <label for="taskName">Task Name</label>
+                <input type="text" id="taskName" placeholder="Enter task name" required>
+
+                <label for="taskDescription">Description</label>
+                <textarea id="taskDescription" placeholder="Write task description"></textarea>
+
+                <label for="taskCategory">Category</label>
+                <select id="taskCategory">
+                    <option value="Design">Design</option>
+                    <option value="Development">Development</option>
+                    <option value="Research">Research</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Planning">Planning</option>
+                </select>
+
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label for="taskDate">Deadline</label>
+                <input type="date" id="taskDate">
+
+                <label for="taskStatus">Column</label>
+                <select id="taskStatus">
+                    <option value="todo">To Do</option>
+                    <option value="progress">In Progress</option>
+                    <option value="done">Completed</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-button" id="cancelModal">Cancel</button>
+                    <button type="submit" class="primary-button">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Changes saved successfully!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
